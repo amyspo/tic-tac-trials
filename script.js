@@ -5,6 +5,18 @@ let clickNumber = 0;
 let bluePlayerArray = [];
 let redPlayerArray = [];
 
+const board = {
+  0 : "empty",
+  1 : "empty",
+  2 : "empty",
+  3 : "empty",
+  4 : "empty",
+  5 : "empty",
+  6 : "empty",
+  7 : "empty",
+  8 : "empty"
+};
+
 gameBoard.addEventListener("click", function (event) {
   if (event.target.innerText === "") {
     event.target.innerText = assignSymbol();
@@ -86,8 +98,12 @@ function checkWin() {
 function getButtonNum(num) {
   if (clickNumber % 2 === 0) {
     redPlayerArray.push(parseInt(num.target.classList[0]));
+    let boardNum = num.target.classList[0]
+    board[boardNum] = "red";
   } else {
     bluePlayerArray.push(parseInt(num.target.classList[0]));
+    let boardNum = num.target.classList[0]
+    board[boardNum] = "blue";
   }
 }
 
